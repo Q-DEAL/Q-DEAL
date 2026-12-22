@@ -547,7 +547,7 @@
       if (value < 5) return;
       const b = QDM.priceBreakdown(value, me ? me.completed : 0);
       received.replaceChildren(QD.icon("euro"), el("b", "", `Vous recevez ${QD.eurosCents.format(b.amount)} `),
-        el("span", "", `L’entreprise paiera ${QD.eurosCents.format(b.total)} TTC : la commission Q DEAL (${b.atMinimum ? "minimum de 2 €" : QD.percent(b.rate)}) est à sa charge, pas à la vôtre.`));
+        el("span", "", `L’entreprise paiera ${QD.eurosCents.format(b.total)} : la commission Q DEAL (${b.atMinimum ? "minimum de 2 €" : QD.percent(b.rate)}) est à sa charge, pas à la vôtre.`));
     };
     amount.addEventListener("input", showReceived);
     showReceived();

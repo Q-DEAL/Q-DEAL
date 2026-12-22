@@ -45,8 +45,9 @@ Le README décrit les pages et les règles en détail : ce fichier dit comment t
 ## Règles métier à respecter
 
 - Prix : `priceBreakdown()` dans `market.js`. Commission payée par l'entreprise : 15 % sur les 10
-  premières missions du prestataire, 13 % de la 11e à la 30e, 11 % ensuite, 2 € minimum, plus 20 %
-  de TVA sur la commission. Exemple de référence : 40 € donnent 47,20 € TTC.
+  premières missions du prestataire, 13 % de la 11e à la 30e, 11 % ensuite, 2 € minimum. Pas de TVA
+  sur la commission pour l'instant (franchise en base, décision du 14 décembre 2026) : `VAT_RATE` vaut 0
+  et repassera à 0.2 si Qdeal devient assujetti. Exemple de référence : 40 € donnent 46 €.
 - Les estimations de prix sont indicatives, jamais un prix ferme : le prestataire propose son prix.
 - Missions au résultat, jamais à l'heure ; aucun métier réglementé (électricité, gaz, plomberie,
   sécurité privée, travaux en hauteur).
