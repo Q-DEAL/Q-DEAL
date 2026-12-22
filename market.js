@@ -124,11 +124,13 @@
   /* The model decided on 2 November 2026 (reference document, § 9): the provider receives exactly the
      price they set. Q DEAL's commission is paid by the business on top of it and goes down with the
      provider's experience on Q DEAL: 15 % on their first 10 missions, 13 % from the 11th to the 30th,
-     11 % after, never under 2 € a mission. VAT (20 %) is charged on the commission only: a provider
-     who is a micro-entrepreneur under the threshold charges no VAT on their price. */
+     11 % after, never under 2 € a mission. Since 14 December 2026, Q DEAL starts under the VAT exemption
+     (« franchise en base »), so no VAT is charged on the commission: VAT_RATE stays at 0 until Q DEAL
+     leaves the exemption (then 0.2, and the VAT line comes back on its own). A provider who is a
+     micro-entrepreneur under the threshold charges no VAT on their price either. */
   const COMMISSION_TIERS = [{ before: 10, rate: 0.15 }, { before: 30, rate: 0.13 }, { before: Infinity, rate: 0.11 }];
   const COMMISSION_MIN = 2;
-  const VAT_RATE = 0.2;
+  const VAT_RATE = 0;
   const cents = (value) => Math.round(value * 100) / 100;
   const commissionRate = (completed = 0) => COMMISSION_TIERS.find((tier) => completed < tier.before).rate;
   function priceBreakdown(amount, completed = 0) {

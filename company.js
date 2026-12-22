@@ -96,8 +96,8 @@
       totalLine.hidden = !(amount >= 5);
       if (amount >= 5) {
         const b = QDM.priceBreakdown(amount, provider.completed);
-        totalLine.replaceChildren(icon("euro"), el("b", "", `Vous paierez ${eurosCents.format(b.total)} TTC `),
-          el("span", "", `Soit ${eurosCents.format(b.amount)} pour ${provider.firstName}, ${eurosCents.format(b.commission)} de commission Q DEAL (${b.atMinimum ? "minimum par mission" : percent(b.rate)}) et ${eurosCents.format(b.vat)} de TVA sur la commission.`));
+        totalLine.replaceChildren(icon("euro"), el("b", "", `Vous paierez ${eurosCents.format(b.total)} `),
+          el("span", "", `Soit ${eurosCents.format(b.amount)} pour ${provider.firstName}, ${eurosCents.format(b.commission)} de commission Q DEAL (${b.atMinimum ? "minimum par mission" : percent(b.rate)})${b.vat ? ` et ${eurosCents.format(b.vat)} de TVA sur la commission` : ", sans TVA"}.`));
       }
     };
     QD.dialog({

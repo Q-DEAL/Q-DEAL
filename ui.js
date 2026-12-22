@@ -183,8 +183,8 @@
     line(providerName ? `Prix de ${providerName}` : "Prix du prestataire", breakdown.amount, "Versé en totalité au prestataire");
     line(breakdown.atMinimum ? "Commission Q DEAL (minimum)" : `Commission Q DEAL (${percent(breakdown.rate)})`, breakdown.commission,
       breakdown.atMinimum ? "Minimum de 2 € par mission" : "Paiement sécurisé, factures et suivi compris");
-    line("TVA sur la commission (20 %)", breakdown.vat);
-    line("Total à payer", breakdown.total, "TTC", "is-total");
+    if (breakdown.vat) line("TVA sur la commission (20 %)", breakdown.vat);
+    line("Total à payer", breakdown.total, breakdown.vat ? "TTC" : "Pas de TVA sur la commission", "is-total");
     return box;
   }
 
@@ -262,7 +262,7 @@
       if (message.subject) card.append(el("b", "", message.subject));
       card.append(me === "provider"
         ? el("p", "qd-msg-sub", `Vous recevrez ${eurosCents.format(b.amount)} une fois la mission validée par l’entreprise (ou automatiquement 72 h après la fin de la mission).`)
-        : el("p", "qd-msg-sub", `${eurosCents.format(b.total)} TTC payés. L’argent reste bloqué jusqu’à ce que vous validiez la mission (validation automatique au bout de 72 h).`));
+        : el("p", "qd-msg-sub", `${eurosCents.format(b.total)} payés. L’argent reste bloqué jusqu’à ce que vous validiez la mission (validation automatique au bout de 72 h).`));
       item.append(card);
     }
     if (message.text) item.append(el("p", "qd-msg-text", message.text));
